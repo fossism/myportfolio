@@ -1,0 +1,3 @@
+- {date: "Mar 2026", name: chaind-cli, desc: "A Go daemon that connects WhatsApp, Matrix, and Telegram to local AI agents over a permission-gated Unix socket."}
+- {date: "Jul 2026", name: openqr, desc: "A privacy-first, client-side QR code generator with no tracking or paywalls."}
+- {date: "Sep 2026", name: chhathpooja-global, desc: "An offline-first, ad-free companion for Chhath Mahaparv, with timings, rituals, songs, and ghats worldwide."}

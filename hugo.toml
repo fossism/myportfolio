@@ -1,0 +1,4 @@
+title = "Rohit Kumar"
+languageCode = "en-IN"
+relativeURLs = true
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="home">
+ <h2 class="slogan">A Tinkerer Developer</h2>
+ <div class="photo"><img src="/rohit.png" alt="Photo of Rohit Kumar"></div>
+ <div class="bio half">{{ .Content }}</div>
+</section>
+<section class="recent-posts">
+ <h2>Blog posts</h2>
+ {{ partial "posts.html" . }}
+</section>
+{{ end }}

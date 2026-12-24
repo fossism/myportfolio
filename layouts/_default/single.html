@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ if eq .LinkTitle "Resume" }}
+ {{ partial "resume.html" . }}
+{{ else if eq .LinkTitle "Blog" }}
+ <section class="recent-posts"><h1>Blog posts</h1>{{ partial "posts.html" . }}</section>
+{{ else }}
+ <article class="post">
+  <div class="mast"><h1 class="title">{{ .Title }}</h1></div>
+  <div class="content">
+   {{ .Content }}
+   {{ if eq .LinkTitle "Projects" }}
+    <ul class="github no">
+     {{ range site.Data.projects }}
+      <li><div class="date">{{ .date }}</div>
+      <div class="name"><a href="https://github.com/fossism/{{ .name }}">{{ .name }}</a></div>
+      <div class="desc">{{ .desc }}</div></li>
+     {{ end }}
+    </ul>
+   {{ end }}
+  </div>
+ </article>
+{{ end }}
+{{ end }}

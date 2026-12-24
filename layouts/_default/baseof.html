@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>{{ .Title }} — Rohit Kumar / fossism</title>
+ <meta name="description" content="Rohit Kumar (fossism) — A Tinkerer Developer">
+ <link rel="stylesheet" href="/style.css">
+ {{ if eq .LinkTitle "Resume" }}<link rel="stylesheet" href="/resume.css">{{ end }}
+</head>
+<body>
+ <section class="container wrap">
+  <header class="header">
+   <div class="logo"><a href="/"><img src="/logo.png" width="234" height="30" alt="Rohit Kumar's personal homepage"></a></div>
+   <nav class="nav">
+    {{- range slice "/" "/work/" "/resume/" "/blog/" "/releases/" }}
+     {{- $page := site.GetPage . }}
+     {{- if eq $page.LinkTitle "Resume" }}
+     <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" class="{{ if eq $.RelPermalink "/resume/" }}active{{ end }}" title="Download resume (PDF)">{{ $page.LinkTitle }}</a>
+     {{- else }}
+     <a href="{{ . }}" class="{{ if and (not $.IsHome) (eq $.RelPermalink $page.RelPermalink) }}active {{ end }}">{{ $page.LinkTitle }}</a>
+     {{- end }}
+    {{- end }}
+   </nav>
+  </header>
+  <main class="content">{{ block "main" . }}{{ end }}</main>
+ </section>
+ <footer class="footer">Rohit Kumar © 2025-{{ now.Year }}.</footer>
+</body>
+</html>
