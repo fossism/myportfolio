@@ -23,7 +23,7 @@ static/ ────────────── copied as-is ─────�
 | `/releases/` | `content/releases.md` | Add release dates, versions and links manually |
 | Shared frame | `layouts/_default/baseof.html` | Name, title format, description, navigation, stylesheet and footer |
 | Interior pages | `layouts/_default/single.html` | Renders Markdown and special Blog and Projects layouts |
-| Design | `static/style.css` | Terracotta link color `#b45333`, `.wrap`, `.container`, `.header`, `.photo`, `.slogan`, responsive media queries |
+| Design | `static/style.css` | Warm orange link color `#d9480f`, `.wrap`, `.container`, `.header`, `.photo`, `.slogan`, responsive media queries |
 | Logo | `static/logo.png` | Black wordmark image, 234×30 px |
 | Resume PDF | `static/resume.pdf` | Built from `resume/resume.typ` using Typst + the same template/fonts as Prit's resume; see below |
 | Resume source | `resume/` | `resume.typ`, `modern-cv/` template and EB Garamond/Font Awesome fonts used to compile the PDF |
