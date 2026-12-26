@@ -116,9 +116,11 @@ Test Hugo upgrades locally and in a preview before changing production.
 - GitHub repository: https://github.com/fossism/myportfolio
 - Cloudflare Pages project: `rohit-kumar`
 
-The Pages project is connected to the `main` branch through the Cloudflare
-GitHub App. Every push to `main` builds and deploys automatically; other
-branches create preview deployments.
+The Pages project builds from `main`. A GitHub repository push webhook calls
+the project's Cloudflare Pages deploy hook, so every push to `main` builds and
+deploys automatically. The deploy hook URL is stored only in the GitHub webhook
+settings; removing that webhook or the Cloudflare deploy hook stops automatic
+deployments until it is recreated.
 
 | Setting | Value |
 | --- | --- |
@@ -133,17 +135,24 @@ To recreate the project from scratch:
 1. In Cloudflare, open Workers & Pages → Create → Pages → Connect to Git.
 2. Authorize the Cloudflare GitHub App for `fossism/myportfolio`.
 3. Use the settings in the table above.
-4. Deploy and verify the assigned `*.pages.dev` URL. A custom domain is
-   optional; add it through the project's Custom domains screen before editing
-   DNS, wait for certificate activation, and verify HTTPS.
-5. If enabling RSS or sitemaps later, set `baseURL` in `hugo.toml` to the
+4. Deploy and verify the assigned `*.pages.dev` URL. The current project uses a
+   GitHub `push` webhook linked to a Cloudflare deploy hook because Cloudflare's
+   GitHub App is not granted access to this repository. If you grant the app
+   access to `fossism/myportfolio`, you can remove the deploy-hook webhook and
+   use Cloudflare's native Git integration.
+5. A custom domain is optional; add it through the project's Custom domains
+   screen before editing DNS, wait for certificate activation, and verify
+   HTTPS.
+6. If enabling RSS or sitemaps later, set `baseURL` in `hugo.toml` to the
    canonical HTTPS URL including the trailing slash and remove the relevant
    `disableKinds` entries.
 
 For changes, push a branch and review the preview before merging to `main`.
-Preview URLs may be public; protect them with Cloudflare Access if needed.
-To recover from a bad deployment, roll back to a known good Pages deployment
-and revert the bad commit on GitHub so the next build keeps the fix.
+With the deploy-hook setup, pushes trigger production builds; native Git
+integration adds preview deployments for other branches. Preview URLs may be
+public; protect them with Cloudflare Access if needed. To recover from a bad
+deployment, roll back to a known good Pages deployment and revert the bad commit
+on GitHub so the next build keeps the fix.
 
 ### Before publishing
 
