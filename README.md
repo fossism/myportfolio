@@ -110,38 +110,40 @@ hugo --minify --cleanDestinationDir
 Check all five routes, mobile navigation, portrait, project links and email.
 Test Hugo upgrades locally and in a preview before changing production.
 
-## Recommended hosting: GitHub + Cloudflare Pages
+## Hosting: GitHub + Cloudflare Pages
 
-1. Create an empty GitHub repository, for example `fossism/portfolio`.
-   A private repo is fine. The deployed website remains public. Before your
-   first commit ignore `/public/`, `/resources/_gen/`, `.hugo_build.lock`,
-   `.env` and `.env.*` in `.gitignore`. Review files before pushing.
-2. For a new local repository, with GitHub SSH access configured:
+- Production URL: https://rohit-kumar.pages.dev/
+- GitHub repository: https://github.com/fossism/myportfolio
+- Cloudflare Pages project: `rohit-kumar`
 
-   ```sh
-   git init -b main
-   git add .gitignore README.md hugo.toml content data layouts static
-   git diff --cached --stat
-   git commit -m "Add Hugo portfolio"
-   git remote add origin git@github.com:fossism/portfolio.git
-   git push -u origin main
-   ```
+The Pages project is connected to the `main` branch through the Cloudflare
+GitHub App. Every push to `main` builds and deploys automatically; other
+branches create preview deployments.
 
-3. In Cloudflare, select Workers & Pages → Create application → Pages →
-   Import an existing Git repository. Grant access only to the portfolio.
-4. Set the root to the repository root, production branch `main`, build command
-   `hugo --minify`, output `public`, and environment variable
-   `HUGO_VERSION=0.143.0` for production and previews. Deploy and test the
-   assigned `*.pages.dev` URL. A custom domain is optional.
-5. Add a custom hostname through the project's Custom domains screen before
-   editing DNS. Follow its DNS instructions, wait for certificate activation,
-   and verify HTTPS. Keep existing email DNS records. If enabling RSS or
-   sitemaps later, set `baseURL` in `hugo.toml` to the canonical HTTPS URL
-   including the trailing slash and remove the relevant `disableKinds` entries.
-6. For changes, push a branch and review the preview before merging to `main`.
-   Preview URLs may be public; protect them with Cloudflare Access if needed.
-   To recover from a bad deployment, roll back to a known good Pages deployment
-   and revert the bad commit on GitHub so the next build keeps the fix.
+| Setting | Value |
+| --- | --- |
+| Root directory | `/` |
+| Production branch | `main` |
+| Build command | `hugo --minify --cleanDestinationDir` |
+| Build output directory | `public` |
+| Environment variables | `HUGO_VERSION=0.143.0`, `HUGO_ENV=production` (Production and Preview) |
+
+To recreate the project from scratch:
+
+1. In Cloudflare, open Workers & Pages → Create → Pages → Connect to Git.
+2. Authorize the Cloudflare GitHub App for `fossism/myportfolio`.
+3. Use the settings in the table above.
+4. Deploy and verify the assigned `*.pages.dev` URL. A custom domain is
+   optional; add it through the project's Custom domains screen before editing
+   DNS, wait for certificate activation, and verify HTTPS.
+5. If enabling RSS or sitemaps later, set `baseURL` in `hugo.toml` to the
+   canonical HTTPS URL including the trailing slash and remove the relevant
+   `disableKinds` entries.
+
+For changes, push a branch and review the preview before merging to `main`.
+Preview URLs may be public; protect them with Cloudflare Access if needed.
+To recover from a bad deployment, roll back to a known good Pages deployment
+and revert the bad commit on GitHub so the next build keeps the fix.
 
 ### Before publishing
 
@@ -150,23 +152,13 @@ Test Hugo upgrades locally and in a preview before changing production.
 - Review the public email address, portrait and biography.
 - Everything under `static/` can become public, even files with no links.
   Keep credentials, drafts and private photos outside that directory.
-- Recommended Cloudflare Pages headers: create `static/_headers` with the
-  following text. This policy assumes the current script-free design and
-  self-hosted assets. Revisit it before adding embeds, scripts or forms.
-
-  ```text
-  /*
-    Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
-    X-Content-Type-Options: nosniff
-    X-Frame-Options: DENY
-    Referrer-Policy: strict-origin-when-cross-origin
-    Permissions-Policy: camera=(), microphone=(), geolocation=()
-  ```
-
-  Verify `public/_headers` exists after building and check `curl -I https://your-domain/`
-  after deployment. Hugo's local server does not apply Cloudflare headers.
-  Review the browser console for blocked assets and test an unknown URL.
-  Add `layouts/404.html` for a custom missing-page response; without a top-level
+- Security headers live in `static/_headers`. This policy assumes the current
+  script-free design and self-hosted assets. Revisit it before adding embeds,
+  scripts or forms.
+- After deployment, check `curl -I https://rohit-kumar.pages.dev/` for the
+  headers. Hugo's local server does not apply Cloudflare headers. Review the
+  browser console for blocked assets and test an unknown URL.
+- Add `layouts/404.html` for a custom missing-page response; without a top-level
   `404.html`, Pages can serve the homepage on unknown paths.
 
 References: [Pages Hugo guide](https://developers.cloudflare.com/pages/framework-guides/deploy-a-hugo-site/),
