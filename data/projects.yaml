@@ -1,3 +1,13 @@
-- {date: "Mar 2026", name: chaind-cli, desc: "A Go daemon that connects WhatsApp, Matrix, and Telegram to local AI agents over a permission-gated Unix socket."}
-- {date: "Jul 2026", name: openqr, desc: "A privacy-first, client-side QR code generator with no tracking or paywalls."}
+- {date: "Dec 2026", name: explore-gec-sheikhpura, desc: "An interactive 3D tour of Government Engineering College Sheikhpura and local landmarks in Bihar."}
+- {date: "Dec 2026", name: rohit-site, desc: "An experimental 3D personal site built with Bun, Vite, TypeScript, and Three.js."}
+- {date: "Nov 2026", name: chalo-chhathghat, desc: "An interactive 3D browser pilgrimage from a village home to the Ganga Ghat, celebrating Chhath Mahaparv."}
 - {date: "Sep 2026", name: chhathpooja-global, desc: "An offline-first, ad-free companion for Chhath Mahaparv, with timings, rituals, songs, and ghats worldwide."}
+- {date: "Aug 2026", name: laptop-finder, desc: "An honest laptop buying guide for Indian college freshers, with no sponsorships or commission."}
+- {date: "Aug 2026", name: bodhya-branding, desc: "Official branding assets, logos, and design resources for Bodhya and its initiatives."}
+- {date: "Jul 2026", name: openqr, desc: "A privacy-first, client-side QR code generator with no tracking or paywalls."}
+- {date: "Jul 2026", name: linkhub, desc: "A self-hosted, zero-knowledge link manager with a browser extension for saving and restoring open tabs."}
+- {date: "May 2026", name: openform, desc: "An open-source alternative to Google Forms for building and sharing forms."}
+- {date: "Apr 2026", name: foss-event-cli, desc: "fossmeet — a local-first Rust CLI for managing FOSS events, RSVPs, QR check-ins, feedback, and certificates."}
+- {date: "Mar 2026", name: chaind-cli, desc: "A Go daemon that connects WhatsApp, Matrix, and Telegram to local AI agents over a permission-gated Unix socket."}
+- {date: "Jan 2026", name: bodhya-cert-generator, desc: "doc-gen — a lightweight web app for generating branded PDF certificates from templates."}
+- {date: "Nov 2025", name: biharfoss, desc: "An open-source initiative and website promoting technology and innovation for students across Bihar."}
