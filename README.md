@@ -118,11 +118,12 @@ Test Hugo upgrades locally and in a preview before changing production.
 - GitHub repository: https://github.com/fossism/myportfolio
 - Cloudflare Pages project: `rohit-kumar`
 
-The Pages project builds from `main`. A GitHub repository push webhook calls
-the project's Cloudflare Pages deploy hook, so every push to `main` builds and
-deploys automatically. The deploy hook URL is stored only in the GitHub webhook
-settings; removing that webhook or the Cloudflare deploy hook stops automatic
-deployments until it is recreated.
+The Pages project builds from `main`. On 1 January 2027, commit `8428320`
+triggered two production builds: the native GitHub integration (`github:push`)
+and a GitHub webhook calling a Pages deploy hook (`deploy_hook`). The native
+build succeeded. To avoid duplicates, disable the redundant push webhook in
+GitHub → Settings → Webhooks after confirming native deployments work.
+Verify the next push produces one production deployment. Keep the hook URL private.
 
 | Setting | Value |
 | --- | --- |
@@ -137,11 +138,8 @@ To recreate the project from scratch:
 1. In Cloudflare, open Workers & Pages → Create → Pages → Connect to Git.
 2. Authorize the Cloudflare GitHub App for `fossism/myportfolio`.
 3. Use the settings in the table above.
-4. Deploy and verify the assigned `*.pages.dev` URL. The current project uses a
-   GitHub `push` webhook linked to a Cloudflare deploy hook because Cloudflare's
-   GitHub App is not granted access to this repository. If you grant the app
-   access to `fossism/myportfolio`, you can remove the deploy-hook webhook and
-   use Cloudflare's native Git integration.
+4. Deploy and verify the assigned `*.pages.dev` URL. Use native Git integration
+   first. Only configure a separate deploy hook if the native trigger is unavailable.
 5. A custom domain is optional; add it through the project's Custom domains
    screen before editing DNS, wait for certificate activation, and verify
    HTTPS.
